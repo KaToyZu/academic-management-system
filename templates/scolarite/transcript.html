@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Transcript - {{ student.matricule }}{% endblock %}
+
+{% block content %}
+  <h1>Transcript — {{ student.matricule }}</h1>
+  <p>
+    <strong>Name:</strong> {{ student.last_name }} {{ student.first_name }}<br>
+    <strong>Level:</strong> {{ student.level }}<br>
+    <strong>Email:</strong> {{ student.email }}
+  </p>
+
+  <p class="no-print">
+    <button type="button" onclick="window.print()">Print / Save PDF</button>
+    <a href="{% url 'scolarite:transcript_csv' student.pk %}">Download CSV</a>
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Module</th>
+        <th>Title</th>
+        <th>Coefficient</th>
+        <th>Score / 20</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for g in grades %}
+        <tr>
+          <td>{{ g.module.code }}</td>
+          <td>{{ g.module.title }}</td>
+          <td>{{ g.module.coefficient }}</td>
+          <td>{{ g.score }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4">No grades available.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p style="margin-top:16px;">
+    <strong>Overall Average:</strong> {{ average|default:"—" }}<br>
+    <strong>Status:</strong> {{ status }}
+  </p>
+{% endblock %}

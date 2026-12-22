@@ -1,0 +1,12 @@
+
+{% extends 'students/base.html' %}
+{% block title %}Accommodation Types{% endblock %}
+{% block content %}
+<h2>Accommodation Types</h2>
+<table>
+<tr><th>Name</th><th>Capacity</th><th>Surface</th><th>Private Bathroom</th><th>Furnished</th><th>Accessibility</th><th>Equipment</th><th>Services</th></tr>
+{% for a in accommodation_types %}
+<tr><td>{{ a.name }}</td><td>{{ a.capacity }}</td><td>{{ a.surface }}</td><td>{{ a.private_bathroom }}</td><td>{{ a.furnished }}</td><td>{{ a.accessibility }}</td><td>{{ a.equipment }}</td><td>{{ a.services }}</td></tr>
+{% empty %}<tr><td colspan="8">No accommodation types</td></tr>{% endfor %}
+</table>
+{% endblock %}

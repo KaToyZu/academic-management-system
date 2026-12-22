@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Grades - USTHB{% endblock %}
+
+{% block content %}
+  <h1>Grades</h1>
+
+  <p class="no-print">
+    <a href="{% url 'scolarite:grade_create' %}">+ Enter / Update Grade</a>
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Module</th>
+        <th>Score / 20</th>
+        <th>Updated</th>
+        <th class="no-print">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for g in grades %}
+        <tr>
+          <td>{{ g.student }}</td>
+          <td>{{ g.module.code }} - {{ g.module.title }}</td>
+          <td>{{ g.score }}</td>
+          <td>{{ g.updated_at|date:"Y-m-d H:i" }}</td>
+          <td class="no-print">
+            <a href="{% url 'scolarite:grade_update' g.pk %}">Edit</a> |
+            <a href="{% url 'scolarite:transcript' g.student.pk %}">Transcript</a> |
+            <a href="{% url 'scolarite:grade_delete' g.pk %}">Delete</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5">No grades recorded yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

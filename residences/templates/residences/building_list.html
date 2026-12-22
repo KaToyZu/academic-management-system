@@ -1,0 +1,12 @@
+
+{% extends 'students/base.html' %}
+{% block title %}Buildings{% endblock %}
+{% block content %}
+<h2>Buildings Management</h2>
+<table>
+<tr><th>Code</th><th>Name</th><th>Residence</th></tr>
+{% for b in buildings %}
+<tr><td>{{ b.code }}</td><td>{{ b.name }}</td><td>{{ b.residence }}</td></tr>
+{% empty %}<tr><td colspan="3">No buildings</td></tr>{% endfor %}
+</table>
+{% endblock %}

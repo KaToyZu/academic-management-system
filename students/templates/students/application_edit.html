@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Application Status</title>
+</head>
+<body>
+
+    <h1>Update Application Status</h1>
+
+    <p>Student: {{ application.student }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Save Status</button>
+    </form>
+
+    <a href="/staff/applications/">Back to Applications</a>
+
+</body>
+</html>

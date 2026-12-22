@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - USTHB{% endblock %}
+
+{% block content %}
+  <h1>Admin Dashboard</h1>
+
+  <div style="display:flex; gap:16px; flex-wrap:wrap; margin:16px 0;">
+    <div style="border:1px solid #ddd; padding:12px 18px; border-radius:6px;">
+      <strong>Students</strong><br>{{ students_count }}
+    </div>
+    <div style="border:1px solid #ddd; padding:12px 18px; border-radius:6px;">
+      <strong>Modules</strong><br>{{ modules_count }}
+    </div>
+    <div style="border:1px solid #ddd; padding:12px 18px; border-radius:6px;">
+      <strong>Teachers</strong><br>{{ teachers_count }}
+    </div>
+    <div style="border:1px solid #ddd; padding:12px 18px; border-radius:6px;">
+      <strong>Grades</strong><br>{{ grades_count }}
+    </div>
+  </div>
+
+  <p class="no-print">
+    <a href="{% url 'scolarite:student_create' %}">+ Add Student</a> |
+    <a href="{% url 'scolarite:module_create' %}">+ Add Module</a> |
+    <a href="{% url 'scolarite:grade_create' %}">+ Enter Grade</a>
+  </p>
+
+  <h2>Recent Grades</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Module</th>
+        <th>Score / 20</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for g in recent_grades %}
+        <tr>
+          <td>{{ g.student }}</td>
+          <td>{{ g.module.code }} - {{ g.module.title }}</td>
+          <td>{{ g.score }}</td>
+          <td>
+            <a href="{% url 'scolarite:grade_update' g.pk %}">Edit</a> |
+            <a href="{% url 'scolarite:transcript' g.student.pk %}">Transcript</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4">No grades recorded yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

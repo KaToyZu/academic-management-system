@@ -1,0 +1,11 @@
+{% extends 'students/base.html' %}
+{% block title %}Maintenance{% endblock %}
+{% block content %}
+<h2>Maintenance Requests</h2>
+<table>
+<tr><th>Student</th><th>Residence</th><th>Category</th><th>Urgency</th><th>Date</th><th>Status</th></tr>
+{% for r in requests %}
+<tr><td>{{ r.student }}</td><td>{{ r.residence }}</td><td>{{ r.category }}</td><td>{{ r.urgency }}</td><td>{{ r.request_date }}</td><td>{{ r.status }}</td></tr>
+{% empty %}<tr><td colspan="6">No requests</td></tr>{% endfor %}
+</table>
+{% endblock %}

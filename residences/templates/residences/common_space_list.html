@@ -1,0 +1,12 @@
+
+{% extends 'students/base.html' %}
+{% block title %}Common Spaces{% endblock %}
+{% block content %}
+<h2>Common Spaces</h2>
+<table>
+<tr><th>Name</th><th>Description</th><th>Residence</th></tr>
+{% for c in common_spaces %}
+<tr><td>{{ c.name }}</td><td>{{ c.description }}</td><td>{{ c.residence }}</td></tr>
+{% empty %}<tr><td colspan="3">No common spaces</td></tr>{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Academic Management System - USTHB{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f7fa; color: #222; }
+    header { background: #1e3a5f; color: #fff; padding: 12px 24px; }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; margin-right: 14px; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    button { cursor: pointer; padding: 6px 12px; }
+    main { max-width: 1100px; margin: 24px auto; background: #fff; padding: 24px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .messages { list-style: none; padding: 0; margin: 0 0 16px 0; }
+    .messages li { padding: 10px 14px; border-radius: 4px; margin-bottom: 8px; background: #e6f4ea; color: #1e4620; border: 1px solid #b7dfb9; }
+    .messages li.error { background: #fce8e6; color: #a50e0e; border-color: #f5c2c0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; }
+    th { background: #f0f3f7; }
+    @media print {
+      header, .no-print { display: none !important; }
+      main { box-shadow: none; margin: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div>
+        <a href="{% url 'scolarite:redirect_dashboard' %}">Dashboard</a>
+        {% if user.is_authenticated %}
+          {% if user.is_superuser or user.profile.role == "ADMIN" %}
+            <a href="{% url 'scolarite:student_list' %}">Students</a>
+            <a href="{% url 'scolarite:module_list' %}">Modules</a>
+            <a href="{% url 'scolarite:grade_list' %}">Grades</a>
+          {% elif user.profile.role == "TEACHER" %}
+            <a href="{% url 'scolarite:grade_list' %}">My Grades</a>
+          {% endif %}
+        {% endif %}
+      </div>
+
+      <div class="nav-right">
+        {% if user.is_authenticated %}
+          <span>Signed in as <strong>{{ user.username }}</strong></span>
+          <form action="{% url 'accounts:logout' %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Log out</button>
+          </form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}">Log in</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

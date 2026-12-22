@@ -1,0 +1,17 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Delete Student{% endblock %}
+
+{% block content %}
+<h2>Delete Student</h2>
+
+<p>Are you sure you want to delete {{ student }}?</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" style="background:#dc2626">
+        Confirm Delete
+    </button>
+    <a href="/staff/">Cancel</a>
+</form>
+{% endblock %}

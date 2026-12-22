@@ -1,0 +1,35 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Applications{% endblock %}
+
+{% block content %}
+<h2>Applications</h2>
+
+<table>
+    <tr>
+        <th>Student</th>
+        <th>Accommodation</th>
+        <th>Residence</th>
+        <th>Arrival Date</th>
+        <th>Period</th>
+        <th>Budget</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for application in applications %}
+    <tr>
+        <td>{{ application.student }}</td>
+        <td>{{ application.accommodation_type }}</td>
+        <td>{{ application.residence }}</td>
+        <td>{{ application.arrival_date }}</td>
+        <td>{{ application.period }}</td>
+        <td>{{ application.budget }}</td>
+        <td>{{ application.status }}</td>
+        <td>
+            <a href="{% url 'application_edit' application.id %}">Edit</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
